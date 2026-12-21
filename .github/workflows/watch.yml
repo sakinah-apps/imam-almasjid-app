@@ -1,0 +1,74 @@
+# Watches the Ministry of Awqaf Friday-sermon page every 3 min on publish days (Sat–Wed, Cairo) and,
+# the moment a new post appears, starts the app's content updater so users get the
+# notification within minutes. GitHub's own schedule can lag for hours, so this job
+# keeps one long run alive (public repo = free minutes) and chains the next run itself.
+#
+# Needs the secret SCRAPER_DISPATCH_TOKEN: a fine-grained token with "Actions: read and write"
+# on the private app repository only.
+name: Watch ministry site
+
+on:
+  schedule:
+    - cron: '23 * * * *'      # safety net: restarts the watcher if the chain ever breaks
+  workflow_dispatch:
+
+permissions:
+  actions: write              # lets the run start the next watcher run
+  contents: read
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Watch
+        env:
+          DISPATCH_TOKEN: ${{ secrets.SCRAPER_DISPATCH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -u
+          LIST_URL='https://awkafonline.gov.eg/friday-sermon'
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 KhutbaNextBot/1.0 (+https://github.com/applicationkhotba-svg)'
+          TARGET='https://api.github.com/repos/applicationkhotba-svg/khutba-app/actions/workflows/scrape.yml/dispatches'
+          INTERVAL=180          # seconds between checks
+          RUN_FOR=$((340*60))   # then hand over to a fresh run
+          START=$(date +%s)
+
+          if [ -z "$DISPATCH_TOKEN" ]; then echo "::warning::secret SCRAPER_DISPATCH_TOKEN is not set yet"; exit 0; fi
+
+          publish_day() {       # Sat..Wed in Cairo (date +%u: Mon=1 … Sun=7)
+            d=$(TZ=Africa/Cairo date +%u); [ "$d" != 4 ] && [ "$d" != 5 ]
+          }
+
+          dispatch() {
+            code=$(curl -s -o /tmp/resp -w '%{http_code}' -X POST "$TARGET" \
+              -H "Authorization: Bearer $DISPATCH_TOKEN" \
+              -H 'Accept: application/vnd.github+json' \
+              -H 'X-GitHub-Api-Version: 2022-11-28' \
+              -d '{"ref":"main","inputs":{"mode":"normal"}}')
+            echo "$(TZ=Africa/Cairo date '+%a %H:%M') update started → HTTP $code"
+            [ "$code" = 204 ]
+          }
+
+          last=''
+          while [ $(( $(date +%s) - START )) -lt $RUN_FOR ]; do
+            if ! publish_day; then last=''; sleep 600; continue; fi   # Thu/Fri: idle, no requests
+            ids=$(curl -sSL --compressed --max-time 30 -A "$UA" -H 'Accept-Language: ar,en;q=0.8' "$LIST_URL" \
+                  | grep -oE '/friday-sermon/post/[^/"]+/[0-9]+' | sort -u | tr '\n' ' ')
+            if [ -z "$ids" ]; then
+              echo "$(TZ=Africa/Cairo date '+%a %H:%M') site unreachable or empty — retry"
+            elif [ "$ids" != "$last" ]; then
+              # first check of a run, or the page changed → let the updater look now
+              dispatch && last="$ids"
+            fi
+            sleep $INTERVAL
+          done
+
+          # Keep the chain going (a run started by workflow_dispatch also keeps working if GitHub
+          # ever pauses the schedule of an inactive repository).
+          gh workflow run watch.yml --ref main && echo "next watcher run started"
