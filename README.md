@@ -6,7 +6,7 @@
 
 **رفيق الإمام والخطيب** — خطبة الجمعة الرسمية فور نشرها، ومواقيت الصلاة والأذان، والأذكار، والدروس اليومية.
 
-### [⬇️ تحميل أحدث نسخة](https://github.com/applicationkhotba-svg/imam-almasjid-app/releases/latest)
+### [⬇️ تحميل أحدث نسخة](https://github.com/sakinah-apps/imam-almasjid-app/releases/latest)
 
 </div>
 
@@ -25,7 +25,7 @@
 
 ## أي ملف أنزّل؟
 
-افتح [صفحة أحدث نسخة](https://github.com/applicationkhotba-svg/imam-almasjid-app/releases/latest) واختر من **Assets**:
+افتح [صفحة أحدث نسخة](https://github.com/sakinah-apps/imam-almasjid-app/releases/latest) واختر من **Assets**:
 
 | الملف | لمين |
 |---|---|
