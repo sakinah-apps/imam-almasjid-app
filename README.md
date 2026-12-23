@@ -6,7 +6,11 @@
 
 **رفيق الإمام والخطيب** — خطبة الجمعة الرسمية فور نشرها، ومواقيت الصلاة والأذان، والأذكار، والدروس اليومية.
 
-### [⬇️ تحميل أحدث نسخة](https://github.com/sakinah-apps/imam-almasjid-app/releases/latest)
+### [⬇️ تحميل للموبايلات الحديثة](https://github.com/sakinah-apps/imam-almasjid-app/releases/latest/download/imam-almasjid-arm64.apk)
+
+### [⬇️ تحميل للموبايلات الضعيفة والقديمة](https://github.com/sakinah-apps/imam-almasjid-app/releases/latest/download/imam-almasjid-armv7.apk)
+
+اضغط والتحميل يبدأ على طول، ودايمًا أحدث نسخة.
 
 </div>
 
@@ -25,15 +29,15 @@
 
 ## أي ملف أنزّل؟
 
-افتح [صفحة أحدث نسخة](https://github.com/sakinah-apps/imam-almasjid-app/releases/latest) واختر من **Assets**:
+اضغط على اللينك والتحميل يبدأ على طول:
 
-| الملف | لمين |
+| التحميل | لمين |
 |---|---|
-| `imam-almasjid-…-arm64.apk` | **أغلب الموبايلات الحديثة** (من ٢٠١٧ وطالع) — ابدأ بيه |
-| `imam-almasjid-…-armv7.apk` | الموبايلات القديمة جدًا لو الأول ما اشتغلش |
-| `imam-almasjid-…-universal.apk` | يشتغل على أي موبايل (حجمه أكبر) |
+| [⬇️ الموبايلات الحديثة](https://github.com/sakinah-apps/imam-almasjid-app/releases/latest/download/imam-almasjid-arm64.apk) | **أغلب الموبايلات الحديثة** (من ٢٠١٧ وطالع) — ابدأ بيه |
+| [⬇️ الموبايلات الضعيفة والقديمة](https://github.com/sakinah-apps/imam-almasjid-app/releases/latest/download/imam-almasjid-armv7.apk) | لو الأول ما اتثبّتش على موبايلك |
+| [⬇️ أي موبايل](https://github.com/sakinah-apps/imam-almasjid-app/releases/latest/download/imam-almasjid-universal.apk) | يشتغل على أي موبايل (حجمه أكبر) |
 
-يحتاج **أندرويد ٧ أو أحدث**.
+يحتاج **أندرويد ٧ أو أحدث**. وكل الملفات في [صفحة أحدث نسخة](https://github.com/sakinah-apps/imam-almasjid-app/releases/latest).
 
 ## طريقة التثبيت
 
