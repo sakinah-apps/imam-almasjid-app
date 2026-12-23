@@ -1,4 +1,4 @@
-# Watches the Ministry of Awqaf Friday-sermon page every 3 min on publish days (Sat–Wed, Cairo) and,
+# Watches the Ministry of Awqaf Friday-sermon page every minute on publish days (Sat–Wed, Cairo) and,
 # the moment a new post appears, starts the app's content updater so users get the
 # notification within minutes. GitHub's own schedule can lag for hours, so this job
 # keeps one long run alive (public repo = free minutes) and chains the next run itself.
@@ -35,7 +35,7 @@ jobs:
           LIST_URL='https://awkafonline.gov.eg/friday-sermon'
           UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 KhutbaNextBot/1.0 (+https://github.com/applicationkhotba-svg)'
           TARGET='https://api.github.com/repos/applicationkhotba-svg/khutba-app/actions/workflows/scrape.yml/dispatches'
-          INTERVAL=180          # seconds between checks
+          INTERVAL=60           # seconds between checks
           RUN_FOR=$((340*60))   # then hand over to a fresh run
           START=$(date +%s)
 
